@@ -26,16 +26,15 @@
     background: #fff; border-radius: 16px; padding: 20px;
     box-shadow: 0 2px 12px rgba(0,0,0,.06); margin-bottom: 20px;
   }
-  /* 写真: 同じフォルダに photo.jpg を置くと表示されます */
+  /* 写真: 同じフォルダの photo.jpg をそのまま表示
+     元画像は 1320x871（約3:2の横長）。見切れないよう
+     aspect-ratio の固定と object-fit: cover は使わず、
+     幅に合わせて高さは自動にする */
   .photo {
-    width: 80%; aspect-ratio: 4 / 3; object-fit: cover;
-    border-radius: 12px; background: #e9e9e4; display: block;
+    width: 100%; height: auto; display: block;
+    border-radius: 12px; background: #000;
   }
-  .photo-missing {
-    width: 80%; aspect-ratio: 4 / 3; border-radius: 12px;
-    background: #e9e9e4; color: #888; display: flex;
-    align-items: center; justify-content: center; font-size: 14px;
-  }
+  .photo-wrap { margin: 0; }
   h2 { font-size: 18px; margin: 28px 0 12px; }
   .point { background: #f4f4ef; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
   .point b { display: block; margin-bottom: 4px; }
@@ -54,9 +53,9 @@
   <h1>iPhoneの中に作った自作キーボード</h1>
 
   <div class="card">
-    <!-- 写真を photo.jpg という名前で同じフォルダに置いてください。置いたら下の .photo-missing の行を消し、img の行のコメントを外します -->
-    <!-- <div class="photo-missing">（ここに写真が入ります：photo.jpg）</div> -->
-    <img class="photo" src="photo.jpg" alt="ゆびかなの画像">
+    <figure class="photo-wrap">
+      <img class="photo" src="photo.jpg" width="1320" height="871" alt="ゆびかなのキーボード画面（かな入力、子音キーが並ぶレイヤー）">
+    </figure>
     <p style="margin:16px 0 0;">
       今日のキーボードは、iPhoneの中に自作したやつ。物理キーはないけど、片手で打てるように配列から設計したソフトウェア版の自作キーボードです。はんだ付けの代わりにSwiftを書いてます。
     </p>
