@@ -6,9 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iPhoneの中に作った自作キーボード | KEEB_PD Advent Calendar 2026</title>
 <meta name="description" content="物理キーはないけれど、配列から入力方式まで自分で設計したソフトウェア版の自作キーボード「ゆびかな」。親指の可動域を考慮した独自配列や、新しい文字入力方式へのこだわりを紹介します。">
+
 <style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
+  :root {
+    color-scheme: light dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
 
   body {
     margin: 0;
@@ -20,11 +26,28 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    body { background: #16181d; color: #e8e8e8; }
-    .card { background: #1f222a !important; box-shadow: none !important; }
-    .point { background: #262a35 !important; }
-    .example { background: #1f222a !important; }
-    a.store { background: #e8e8e8 !important; color: #16181d !important; }
+    body {
+      background: #16181d;
+      color: #e8e8e8;
+    }
+
+    .card {
+      background: #1f222a !important;
+      box-shadow: none !important;
+    }
+
+    .point {
+      background: #262a35 !important;
+    }
+
+    .example {
+      background: #1f222a !important;
+    }
+
+    a.store {
+      background: #e8e8e8 !important;
+      color: #16181d !important;
+    }
   }
 
   main {
@@ -157,20 +180,29 @@
     </p>
   </div>
 
+  <!-- 開発背景 -->
+
   <h2>なぜ作ったのか</h2>
 
-  <p>
-    スマートフォンは年々大型化していますが、日本語の入力方式は大きく変わっていません。
-  </p>
+  <section class="point">
+    <p>
+      スマートフォンは年々大型化していますが、日本語の入力方式は大きく変わっていません。
+    </p>
 
-  <p>
-    フリック入力は本当に今のスマートフォンに最適なのか？
-    もっと親指を動かさず、片手で楽に入力できる方法があるんじゃないか？
-  </p>
+    <p>
+      <strong>フリック入力は本当に今のスマートフォンに最適なのか？</strong>
+    </p>
 
-  <p>
-    そんな疑問から、日本語キーボードアプリ「ゆびかな」を作り始めました。
-  </p>
+    <p>
+      もっと親指を動かさず、片手で楽に入力できる方法があるんじゃないか？
+    </p>
+
+    <p>
+      そんな疑問から、日本語キーボードアプリ「ゆびかな」を作り始めました。
+    </p>
+  </section>
+
+  <!-- こだわりポイント -->
 
   <h2>こだわりポイント</h2>
 
@@ -320,34 +352,45 @@
     </p>
 
     <p>
-      日本語は片手で、英語は両手で。
+      <strong>日本語は片手で、英語は両手で。</strong>
+    </p>
+
+    <p>
       それぞれの言語に適した入力方法を模索しています。
     </p>
   </section>
 
+  <!-- 自作する面白さ -->
+
   <h2>ソフトウェアキーボードを自作する面白さ</h2>
 
-  <p>
-    ソフトウェアキーボードは、キーの配置もレイヤーも入力方法も、プログラムを書き換えることで変更できます。
-  </p>
+  <section class="point">
+    <p>
+      ソフトウェアキーボードは、キーの配置もレイヤーも入力方法も、プログラムを書き換えることで変更できます。
+    </p>
 
-  <p>
-    思いついた配列を試して、実際に入力して、使いにくければ作り直す。
-    面白そうだと思って実装したものの、実際に使ってみると微妙で、採用しなかった入力方式もあります。
-  </p>
+    <p>
+      思いついた配列を試して、実際に入力して、使いにくければ作り直す。
+      面白そうだと思って実装したものの、実際に使ってみると微妙で、採用しなかった入力方式もあります。
+    </p>
 
-  <p>
-    キーを減らせば使いやすくなるとは限りませんし、指の移動距離が短くなっても、操作が複雑になれば意味がありません。
-  </p>
+    <p>
+      <strong>
+        キーを減らせば使いやすくなるとは限りませんし、指の移動距離が短くなっても、操作が複雑になれば意味がありません。
+      </strong>
+    </p>
 
-  <p>
-    キーの数、配置、指の移動距離、操作回数、覚えやすさ。
-    それぞれのバランスを考えながら、自分にとって使いやすいキーボードを作っています。
-  </p>
+    <p>
+      キーの数、配置、指の移動距離、操作回数、覚えやすさ。
+      それぞれのバランスを考えながら、自分にとって使いやすいキーボードを作っています。
+    </p>
 
-  <p>
-    物理キーはありませんが、これもひとつの自作キーボードの楽しみ方ではないでしょうか。
-  </p>
+    <p>
+      物理キーはありませんが、これもひとつの自作キーボードの楽しみ方ではないでしょうか。
+    </p>
+  </section>
+
+  <!-- App Store -->
 
   <h2>頒布先（App Store）</h2>
 
