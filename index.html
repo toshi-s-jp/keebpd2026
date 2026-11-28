@@ -1,92 +1,381 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iPhoneの中に作った自作キーボード | KEEB_PD Advent Calendar 2026</title>
-<meta name="description" content="物理キーはないけれど、配列から設計したソフトウェア版の自作キーボード「ゆびかな」のこだわり紹介。">
+<meta name="description" content="物理キーはないけれど、配列から入力方式まで自分で設計したソフトウェア版の自作キーボード「ゆびかな」。親指の可動域を考慮した独自配列や、新しい文字入力方式へのこだわりを紹介します。">
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
+
   body {
-    margin: 0; padding: 24px 16px 48px;
+    margin: 0;
+    padding: 24px 16px 48px;
     font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-    line-height: 1.8; background: #fafaf7; color: #222;
+    line-height: 1.8;
+    background: #fafaf7;
+    color: #222;
   }
+
   @media (prefers-color-scheme: dark) {
     body { background: #16181d; color: #e8e8e8; }
     .card { background: #1f222a !important; box-shadow: none !important; }
     .point { background: #262a35 !important; }
+    .example { background: #1f222a !important; }
     a.store { background: #e8e8e8 !important; color: #16181d !important; }
   }
-  main { max-width: 640px; margin: 0 auto; }
-  .kicker { font-size: 13px; letter-spacing: .08em; color: #888; margin: 0 0 8px; }
-  h1 { font-size: 26px; line-height: 1.4; margin: 0 0 20px; }
+
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .kicker {
+    font-size: 13px;
+    letter-spacing: .08em;
+    color: #888;
+    margin: 0 0 8px;
+  }
+
+  h1 {
+    font-size: 26px;
+    line-height: 1.4;
+    margin: 0 0 20px;
+  }
+
   .card {
-    background: #fff; border-radius: 16px; padding: 20px;
-    box-shadow: 0 2px 12px rgba(0,0,0,.06); margin-bottom: 20px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    margin-bottom: 20px;
   }
-  /* 写真: 同じフォルダの photo.jpg をそのまま表示
-     元画像は 1320x871（約3:2の横長）。見切れないよう
-     aspect-ratio の固定と object-fit: cover は使わず、
-     幅に合わせて高さは自動にする */
+
   .photo {
-    width: 100%; height: auto; display: block;
-    border-radius: 12px; background: #000;
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    background: #000;
   }
-  .photo-wrap { margin: 0; }
-  h2 { font-size: 18px; margin: 28px 0 12px; }
-  .point { background: #f4f4ef; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
-  .point b { display: block; margin-bottom: 4px; }
-  .point p { margin: 0; font-size: 15px; }
+
+  .photo-wrap {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 18px;
+    margin: 28px 0 12px;
+  }
+
+  .point {
+    background: #f4f4ef;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .point h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+  }
+
+  .point p {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .point p + p {
+    margin-top: 10px;
+  }
+
+  .point ul {
+    margin: 10px 0;
+    padding-left: 24px;
+    font-size: 15px;
+  }
+
+  .example {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
   a.store {
-    display: inline-block; margin-top: 12px; padding: 12px 20px;
-    background: #222; color: #fff; border-radius: 999px;
-    text-decoration: none; font-weight: 600;
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 20px;
+    background: #222;
+    color: #fff;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
   }
-  footer { margin-top: 40px; font-size: 13px; color: #999; }
+
+  footer {
+    margin-top: 40px;
+    font-size: 13px;
+    color: #999;
+  }
 </style>
 </head>
+
 <body>
 <main>
+
   <p class="kicker">KEEB_PD Advent Calendar 2026</p>
+
   <h1>iPhoneの中に作った自作キーボード</h1>
 
   <div class="card">
     <figure class="photo-wrap">
-      <img class="photo" src="photo.jpg" width="1320" height="871" alt="ゆびかなのキーボード画面（かな入力、子音キーが並ぶレイヤー）">
+      <img
+        class="photo"
+        src="photo.jpg"
+        width="1320"
+        height="871"
+        alt="日本語キーボードアプリ「ゆびかな」の独自キー配列"
+      >
     </figure>
+
     <p style="margin:16px 0 0;">
-      今日のキーボードは、iPhoneの中に自作したやつ。物理キーはないけど、片手で打てるように配列から設計したソフトウェア版の自作キーボードです。はんだ付けの代わりにSwiftを書いてます。
+      今日のキーボードは、iPhoneの中に自作したやつ。
+    </p>
+
+    <p>
+      物理キーも基板もありませんが、キー配列から入力方式まで自分で設計した、ソフトウェア版の自作キーボードです。
+    </p>
+
+    <p style="margin-bottom:0;">
+      はんだ付けの代わりにSwiftを書いてます。
     </p>
   </div>
 
+  <h2>なぜ作ったのか</h2>
+
+  <p>
+    スマートフォンは年々大型化していますが、日本語の入力方式は大きく変わっていません。
+  </p>
+
+  <p>
+    フリック入力は本当に今のスマートフォンに最適なのか？
+    もっと親指を動かさず、片手で楽に入力できる方法があるんじゃないか？
+  </p>
+
+  <p>
+    そんな疑問から、日本語キーボードアプリ「ゆびかな」を作り始めました。
+  </p>
+
   <h2>こだわりポイント</h2>
 
-  <div class="point">
-    <b>1. 子音×母音のレイヤー構造</b>
-    <p>子音のレイヤーと母音のレイヤーを組み合わせて1文字を決める方式。QMKのレイヤーの考え方を、そのままソフトウェアキーボードに持ってきました。フリックの並びを覚え直すのではなく、新しい配列をひとつ覚える設計です。</p>
-  </div>
+  <section class="point">
+    <h3>1. 親指のための独自配列</h3>
 
-  <div class="point">
-    <b>2. 片手・親指だけで完結</b>
-    <p>吊り革につかまっていても、片手で持ち替えることなく日本語入力が完結するのが設計目標。キーは親指の届く範囲に集めてあります。</p>
-  </div>
+    <p>
+      一般的な五十音順やQWERTY配列ではなく、片手で操作することを前提にキーを配置しています。
+    </p>
 
-  <div class="point">
-    <b>3. ソフトウェアだからできること</b>
-    <p>基板がない代わりに、使うほど変換候補が自分仕様に学習していきます。記号や絵文字のレイヤーも含めて、全部入りで無料です。</p>
-  </div>
+    <p>
+      中央に母音、その周囲に子音を配置し、文字の使用頻度や親指の動かしやすさを考慮して設計しました。
+    </p>
+
+    <p>
+      見た目の規則性よりも、実際に入力するときの指の動かしやすさを優先しています。
+    </p>
+  </section>
+
+  <section class="point">
+    <h3>2. 子音×母音の入力方式</h3>
+
+    <p>
+      子音と母音を組み合わせて日本語を入力する方式を採用しています。
+    </p>
+
+    <div class="example">
+      K + A = か<br>
+      S + U = す<br>
+      M + I = み
+    </div>
+
+    <p>
+      ローマ字入力の知識をそのまま活用できるため、新しく覚えるのは主にキーの位置と操作方法です。
+    </p>
+
+    <p>
+      日本語の文字構造を利用することで、少ないキー数でも日本語を入力できるようにしています。
+    </p>
+  </section>
+
+  <section class="point">
+    <h3>3. 母音レイヤー</h3>
+
+    <p>
+      子音キーをタップすると母音レイヤーへ切り替わり、母音キーをタップすると文字が完成する入力モードです。
+    </p>
+
+    <div class="example">
+      子音をタップ<br>
+      ↓<br>
+      母音レイヤーへ切り替え<br>
+      ↓<br>
+      母音をタップ<br>
+      ↓<br>
+      文字入力・子音レイヤーへ戻る
+    </div>
+
+    <p>
+      自作キーボードでおなじみのレイヤー構造に通じる仕組みを、ソフトウェアキーボードでも活用しています。
+    </p>
+
+    <p>
+      フリック操作を必要とせず、タップだけで日本語を入力できます。
+    </p>
+  </section>
+
+  <section class="point">
+    <h3>4. 入力方法も選べる</h3>
+
+    <p>
+      キー配列だけでなく、入力方法についてもいろいろと試しています。
+    </p>
+
+    <p>
+      母音をフリックで選択する方法や、タップだけで入力できる母音レイヤー、二刀流モードなど、自分に合った入力方法を選べるようにしています。
+    </p>
+
+    <p>
+      ひとつの入力方式を正解とするのではなく、操作する人に合った方法を選べることも大切にしています。
+    </p>
+  </section>
+
+  <section class="point">
+    <h3>5. 片手・親指だけで完結</h3>
+
+    <p>
+      吊り革につかまっているときなど、片手でスマートフォンを持ったまま、できるだけ持ち替えることなく日本語を入力できることが設計目標です。
+    </p>
+
+    <p>
+      右手用・左手用の配置にも対応しています。
+    </p>
+
+    <p>
+      限られた親指の可動域の中で、どこまで快適な入力環境を作れるか。これも配列設計の面白いところです。
+    </p>
+  </section>
+
+  <section class="point">
+    <h3>6. ソフトウェアだからできること</h3>
+
+    <p>
+      ソフトウェアキーボードでは、キー配列だけでなく、予測変換や入力補正まで含めて入力体験を設計できます。
+    </p>
+
+    <ul>
+      <li>子音入力からの先読み予測</li>
+      <li>濁音・半濁音・小文字の入力補正</li>
+      <li>文脈に応じた予測変換</li>
+      <li>使用頻度や選択履歴に基づく学習</li>
+      <li>対応端末でのオンデバイスAIによる変換補助</li>
+      <li>クリップボード履歴</li>
+    </ul>
+
+    <p>
+      例えば、小文字や濁点を正確に入力していなくても、目的の単語を変換候補に出せるようにしています。
+    </p>
+
+    <div class="example">
+      きやく → 客<br>
+      しつぷ → 湿布
+    </div>
+
+    <p>
+      最後まで正確に打つことを求めるのではなく、少ない操作で目的の文字や単語にたどり着けることを目指しています。
+    </p>
+
+    <p>
+      基板はありませんが、使うほど変換候補が自分仕様になっていきます。
+    </p>
+  </section>
+
+  <section class="point">
+    <h3>7. 英語入力でも新しい入力方式を模索</h3>
+
+    <p>
+      英語入力では、見慣れたQWERTY配列を維持しています。
+    </p>
+
+    <p>
+      一方で、スマートフォンを両手で持つことを前提に、2本の親指を使ったなぞり入力にも取り組んでいます。
+    </p>
+
+    <p>
+      一般的ななぞり入力では1本の指でキーボード全体を移動しますが、左右の親指の軌跡を組み合わせることで、それぞれの指の移動距離を減らせないかと考えています。
+    </p>
+
+    <p>
+      日本語は片手で、英語は両手で。
+      それぞれの言語に適した入力方法を模索しています。
+    </p>
+  </section>
+
+  <h2>ソフトウェアキーボードを自作する面白さ</h2>
+
+  <p>
+    ソフトウェアキーボードは、キーの配置もレイヤーも入力方法も、プログラムを書き換えることで変更できます。
+  </p>
+
+  <p>
+    思いついた配列を試して、実際に入力して、使いにくければ作り直す。
+    面白そうだと思って実装したものの、実際に使ってみると微妙で、採用しなかった入力方式もあります。
+  </p>
+
+  <p>
+    キーを減らせば使いやすくなるとは限りませんし、指の移動距離が短くなっても、操作が複雑になれば意味がありません。
+  </p>
+
+  <p>
+    キーの数、配置、指の移動距離、操作回数、覚えやすさ。
+    それぞれのバランスを考えながら、自分にとって使いやすいキーボードを作っています。
+  </p>
+
+  <p>
+    物理キーはありませんが、これもひとつの自作キーボードの楽しみ方ではないでしょうか。
+  </p>
 
   <h2>頒布先（App Store）</h2>
-  <p>
-    「ゆびかな - 片手日本語キーボード」として App Store で配布中（無料、iOS 27以降）。<br>
-    <a class="store" href="https://apple.co/3WQZryA">App Storeで見る</a>
-  </p>
+
+  <div class="card">
+    <p style="margin-top:0;">
+      「ゆびかな - 片手日本語キーボード」としてApp Storeで配布中です。
+    </p>
+
+    <ul>
+      <li>無料</li>
+      <li>広告なし</li>
+      <li>iOS 27以降対応</li>
+      <li>端末内での変換・学習処理</li>
+    </ul>
+
+    <p>
+      ちょっと変わった日本語入力や、ソフトウェアキーボードの独自配列に興味がある方は、ぜひ遊んでみてください。
+    </p>
+
+    <a class="store" href="https://apple.co/3WQZryA">
+      App Storeで見る
+    </a>
+  </div>
 
   <footer>
     KEEB_PD Advent Calendar 2026 の担当日の記事です。
   </footer>
+
 </main>
 </body>
 </html>
