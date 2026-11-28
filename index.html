@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhoneの中に作った自作キーボード | KEEB_PD Advent Calendar 2026</title>
+<meta name="description" content="物理キーはないけれど、配列から設計したソフトウェア版の自作キーボード「ゆびかな」のこだわり紹介。">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px;
+    font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    line-height: 1.8; background: #fafaf7; color: #222;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background: #16181d; color: #e8e8e8; }
+    .card { background: #1f222a !important; box-shadow: none !important; }
+    .point { background: #262a35 !important; }
+    a.store { background: #e8e8e8 !important; color: #16181d !important; }
+  }
+  main { max-width: 640px; margin: 0 auto; }
+  .kicker { font-size: 13px; letter-spacing: .08em; color: #888; margin: 0 0 8px; }
+  h1 { font-size: 26px; line-height: 1.4; margin: 0 0 20px; }
+  .card {
+    background: #fff; border-radius: 16px; padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06); margin-bottom: 20px;
+  }
+  /* 写真: 同じフォルダに photo.jpg を置くと表示されます */
+  .photo {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: 12px; background: #e9e9e4; display: block;
+  }
+  .photo-missing {
+    width: 100%; aspect-ratio: 4 / 3; border-radius: 12px;
+    background: #e9e9e4; color: #888; display: flex;
+    align-items: center; justify-content: center; font-size: 14px;
+  }
+  h2 { font-size: 18px; margin: 28px 0 12px; }
+  .point { background: #f4f4ef; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .point b { display: block; margin-bottom: 4px; }
+  .point p { margin: 0; font-size: 15px; }
+  a.store {
+    display: inline-block; margin-top: 12px; padding: 12px 20px;
+    background: #222; color: #fff; border-radius: 999px;
+    text-decoration: none; font-weight: 600;
+  }
+  footer { margin-top: 40px; font-size: 13px; color: #999; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">KEEB_PD Advent Calendar 2026</p>
+  <h1>iPhoneの中に作った自作キーボード</h1>
+
+  <div class="card">
+    <!-- 写真を photo.jpg という名前で同じフォルダに置いてください。置いたら下の .photo-missing の行を消し、img の行のコメントを外します -->
+    <div class="photo-missing">（ここに写真が入ります：photo.jpg）</div>
+    <!-- <img class="photo" src="photo.jpg" alt="ゆびかなを開いたiPhoneを片手で持っている写真"> -->
+    <p style="margin:16px 0 0;">
+      今日のキーボードは、iPhoneの中に自作したやつ。物理キーはないけど、片手で打てるように配列から設計したソフトウェア版の自作キーボードです。はんだ付けの代わりにSwiftを書いてます。
+    </p>
+  </div>
+
+  <h2>こだわりポイント</h2>
+
+  <div class="point">
+    <b>1. 子音×母音のレイヤー構造</b>
+    <p>子音のレイヤーと母音のレイヤーを組み合わせて1文字を決める方式。QMKのレイヤーの考え方を、そのままソフトウェアキーボードに持ってきました。フリックの並びを覚え直すのではなく、新しい配列をひとつ覚える設計です。</p>
+  </div>
+
+  <div class="point">
+    <b>2. 片手・親指だけで完結</b>
+    <p>吊り革につかまっていても、片手で持ち替えることなく日本語入力が完結するのが設計目標。キーは親指の届く範囲に集めてあります。</p>
+  </div>
+
+  <div class="point">
+    <b>3. ソフトウェアだからできること</b>
+    <p>基板がない代わりに、使うほど変換候補が自分仕様に学習していきます。記号や絵文字のレイヤーも含めて、全部入りで無料です。</p>
+  </div>
+
+  <h2>頒布先（App Store）</h2>
+  <p>
+    「ゆびかな - 片手日本語キーボード」として App Store で配布中（無料、iOS 27以降）。<br>
+    <a class="store" href="https://apple.co/3WQZryA">App Storeで見る</a>
+  </p>
+
+  <footer>
+    KEEB_PD Advent Calendar 2026 の担当日の記事です。
+  </footer>
+</main>
+</body>
+</html>
